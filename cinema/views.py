@@ -4,7 +4,25 @@ from cinema.data import MOVIES
 
 
 def movie_list(request):
-    context = {"movies": MOVIES}
+    movies = MOVIES
+
+    genre = request.GET.get("genre")
+    if genre:
+        movies = [m for m in movies if m["genre"] == genre]
+
+    available_only = request.GET.get("available")
+    if available_only:
+        movies = [m for m in movies if m["seats_available"] > 0]
+
+    all_genres = sorted(set(m["genre"] for m in MOVIES))
+
+    context = {
+        "movies": movies,
+        "genres": all_genres,
+        "current_genre": genre,
+        "current_available": available_only,
+    }
+
     return render(request, "cinema/movie_list.html", context)
 
 # def booking(request):

@@ -4,6 +4,21 @@
 
 {% block content %}
     <h1>Movies</h1>
+
+    <div>
+        <a href="{% url 'movie_list' %}">All</a>
+
+        {% for g in genres %}
+            <a href="{% url 'movie_list' %}?genre={{ g }}{% if current_available %}&available=1{% endif %}">
+                {{ g }}
+            </a>
+        {% endfor %}
+
+        <a href="{% url 'movie_list' %}?available=1{% if current_genre %}&genre={{ current_genre }}{% endif %}">
+            Available only
+        </a>
+    </div>
+
     {% for movie in movies %}
         <div>
             <h2>{{movie.title}}</h2>
