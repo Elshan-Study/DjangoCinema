@@ -63,6 +63,10 @@ def book_ticket(request, movie_id):
     context = {"movie": movie, "error": error, "success": success}
     return render(request, "cinema/book_ticket.html", context)
 
+def bookings_page(request):
+    movies = [m for m in MOVIES if m["seats_available"] > 0]
+    return render(request, "cinema/bookings.html", {"movies": movies})
+
 def home(request):
     return render(request, "cinema/home.html")
 

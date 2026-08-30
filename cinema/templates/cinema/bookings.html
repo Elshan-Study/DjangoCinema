@@ -1,0 +1,21 @@
+{% extends "cinema/base.html" %}
+
+{% block title %}Bookings - Cinema{% endblock %}
+
+{% block content %}
+    <h1>Book a ticket</h1>
+
+    {% if movies %}
+        <p>Choose a movie to book your ticket.</p>
+        {% for movie in movies %}
+            <div class="movie-card">
+                <h2>{{ movie.title }}</h2>
+                <p>{{ movie.genre }} | {{ movie.duration }} min | {{ movie.age_rating }}</p>
+                <p class="seats">{{ movie.seats_available }} seats left</p>
+                <a href="{% url 'book_ticket' movie.id %}" class="btn">Book</a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No movies available for booking right now.</p>
+    {% endif %}
+{% endblock %}
