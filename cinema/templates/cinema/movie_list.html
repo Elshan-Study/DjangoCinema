@@ -13,7 +13,7 @@
             {% else %}
                 <p>SOLD OUT</p>
             {% endif %}
-            <a href="#">Details</a>
+            <a href="{% url 'movie_detail' movie.id %}">Details</a>
         </div>
     {% endfor %}
 {% endblock %}
