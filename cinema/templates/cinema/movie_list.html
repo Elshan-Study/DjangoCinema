@@ -5,7 +5,7 @@
 {% block content %}
     <h1>Movies</h1>
 
-    <div>
+    <div class="filters">
         <a href="{% url 'movie_list' %}">All</a>
 
         {% for g in genres %}
@@ -20,15 +20,15 @@
     </div>
 
     {% for movie in movies %}
-        <div>
-            <h2>{{movie.title}}</h2>
+        <div class="movie-card">
+            <h2>{{ movie.title }}</h2>
             <p>{{ movie.genre }} | {{ movie.duration }} min | {{ movie.age_rating }}</p>
             {% if movie.seats_available > 0 %}
-                <p>{{ movie.seats_available }} seats left</p>
+                <p class="seats">{{ movie.seats_available }} seats left</p>
             {% else %}
-                <p>SOLD OUT</p>
+                <p class="sold-out">SOLD OUT</p>
             {% endif %}
-            <a href="{% url 'movie_detail' movie.id %}">Details</a>
+            <a href="{% url 'movie_detail' movie.id %}" class="btn">Details</a>
         </div>
     {% endfor %}
 {% endblock %}

@@ -1,0 +1,121 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    color: #222;
+    margin: 0;
+    padding: 0;
+}
+
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Navigation */
+nav {
+    background: #1a1a2e;
+    padding: 15px 20px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-right: 20px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #e94560;
+}
+
+/* Filter links */
+.filters {
+    margin: 15px 0;
+}
+
+.filters a {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 5px 10px;
+    background: #eee;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #333;
+}
+
+.filters a:hover {
+    background: #ddd;
+}
+
+/* Movie cards */
+.movie-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+}
+
+.movie-card h2 {
+    margin-top: 0;
+}
+
+.seats {
+    font-weight: bold;
+    color: #2a9d3f;
+}
+
+.sold-out {
+    font-weight: bold;
+    color: #e94560;
+}
+
+/* Buttons / links styled as buttons */
+.btn {
+    display: inline-block;
+    background: #e94560;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.btn:hover {
+    background: #c43850;
+}
+
+/* Booking form */
+form label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+form input {
+    padding: 6px;
+    margin-top: 4px;
+    width: 200px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Messages */
+.error {
+    background: #ffe0e0;
+    color: #a30000;
+    border: 1px solid #a30000;
+    padding: 10px 15px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+.success {
+    background: #e0ffe4;
+    color: #0a6b1e;
+    border: 1px solid #0a6b1e;
+    padding: 10px 15px;
+    border-radius: 4px;
+}
