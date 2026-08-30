@@ -25,14 +25,43 @@ def movie_list(request):
 
     return render(request, "cinema/movie_list.html", context)
 
-# def booking(request):
-#     return render(request, "cinema/booking.html")
-#
 def movie_detail(request, movie_id):
     movie = next((m for m in MOVIES if m["id"] == movie_id), None)
     if movie is None:
         return render(request, "cinema/movie_not_found.html")
     return render(request, "cinema/movie_detail.html", {"movie": movie})
+
+def book_ticket(request, movie_id):
+    movie = next((m for m in MOVIES if m["id"] == movie_id), None)
+    if movie is None:
+        return render(request, "cinema/movie_not_found.html")
+
+    error = None
+    success = None
+
+    if request.method == "POST":
+        customer_name = request.POST.get("customer_name", "").strip()
+        tickets = request.POST.get("tickets", "")
+
+        if not customer_name:
+            error = "Name cannot be empty."
+        elif movie["seats_available"] == 0:
+            error = "This movie is sold out."
+        elif not tickets.isdigit() or int(tickets) <= 0:
+            error = "Number of tickets must be greater than zero."
+        elif int(tickets) > movie["seats_available"]:
+            error = "Not enough seats available."
+        else:
+            tickets = int(tickets)
+            movie["seats_available"] -= tickets
+            success = {
+                "movie_title": movie["title"],
+                "customer_name": customer_name,
+                "tickets": tickets,
+            }
+
+    context = {"movie": movie, "error": error, "success": success}
+    return render(request, "cinema/book_ticket.html", context)
 
 def home(request):
     return render(request, "cinema/home.html")

@@ -1,0 +1,22 @@
+{% extends "cinema/base.html" %}
+
+{% block content %}
+    <h1>Book: {{ movie.title }}</h1>
+
+    {% if success %}
+        <p>Booking successful! {{ success.customer_name }} booked {{ success.tickets }} ticket(s) for "{{ success.movie_title }}".</p>
+    {% else %}
+        {% if error %}
+            <p>{{ error }}</p>
+        {% endif %}
+
+        <p>{{ movie.seats_available }} seats available</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <label>Name: <input type="text" name="customer_name"></label>
+            <label>Tickets: <input type="number" name="tickets"></label>
+            <button type="submit">Book</button>
+        </form>
+    {% endif %}
+{% endblock %}

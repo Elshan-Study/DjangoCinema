@@ -13,5 +13,5 @@
         <p>SOLD OUT</p>
     {% endif %}
 
-    <a href="#">Book ticket</a>
+    <a href="{% url 'book_ticket' movie.id %}">Book ticket</a>
 {% endblock %}
