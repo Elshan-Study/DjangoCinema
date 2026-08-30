@@ -1,0 +1,19 @@
+{% extends "cinema/base.html" %}
+
+{% block title %}Movies - Cinema{% endblock %}
+
+{% block content %}
+    <h1>Movies</h1>
+    {% for movie in movies %}
+        <div>
+            <h2>{{movie.title}}</h2>
+            <p>{{ movie.genre }} | {{ movie.duration }} min | {{ movie.age_rating }}</p>
+            {% if movie.seats_available > 0 %}
+                <p>{{ movie.seats_available }} seats left</p>
+            {% else %}
+                <p>SOLD OUT</p>
+            {% endif %}
+            <a href="#">Details</a>
+        </div>
+    {% endfor %}
+{% endblock %}
